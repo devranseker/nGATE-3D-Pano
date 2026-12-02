@@ -1,8 +1,8 @@
 {
-  "name": "voltkur-3d",
+  "name": "ngate-3d-pano",
   "version": "1.0.0",
   "private": true,
-  "description": "Tarayıcıda çalışan 3D elektrik panosu simülatörü",
+  "description": "nGATE 3D: NETKON elektrik panosu simülatörü",
   "scripts": {
     "start": "npx --yes serve -l 5173 ."
   }

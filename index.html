@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VoltKur 3D</title>
+<title>nGATE 3D Pano | NETKON</title>
+<link rel="icon" href="https://netkon.com.tr/images/16x16/17341621/image001-znfzL71PIkyutxsuzQARSg-y8AFG38XU0UuSgt-jgPUuA.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout: one-screen CAD-style workbench. Library left, 3D bench centre, inspector right, status line bottom. Single dark look on purpose (workshop at night, amber = voltage). */
 :root{
   --bg:#0f151c; --panel:#161f29; --panel2:#1d2834; --line:#2b3947; --fg:#e3eaf1; --mute:#8c9cad;
-  --amber:#f0a23b; --amber-ink:#1b1206; --danger:#f0563d; --ok:#43c286; --warn:#e5c34a; --dc:#6f8cff;
-  --f-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --amber:#ff4747; --amber-ink:#ffffff; --nk-blue:#33aaff; --danger:#f0563d; --ok:#43c286; --warn:#e5c34a; --dc:#6f8cff;
+  --f-display:"Poppins",Arial,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   color-scheme:dark;
@@ -26,7 +27,13 @@ button{cursor:pointer}
 header{grid-area:top;display:flex;align-items:center;gap:10px;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:8px;margin-right:6px}
 .brand b{font-family:var(--f-display);font-size:22px;letter-spacing:.02em}
-.brand b span{color:var(--amber)}
+.brand b span{color:var(--nk-blue)}
+.brand img{height:26px;width:auto;display:block;background:#fff;border-radius:4px;padding:2px 6px}
+.brand .by{font-size:11px;color:var(--mute);display:block;line-height:1;margin-top:2px;font-family:var(--f-body)}
+.about{display:grid;gap:10px}.about h4{margin:6px 0 2px;font-family:var(--f-display)}
+.about .prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.about .prods div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}
+.about .prods b{color:var(--amber);display:block;margin-bottom:3px}
 #pname{background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 8px;width:180px;min-width:0}
 #pname:hover,#pname:focus{border-color:var(--line);background:var(--panel2)}
 .hbtns{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
@@ -40,7 +47,7 @@ header{grid-area:top;display:flex;align-items:center;gap:10px;padding:8px max(12
 #libsearch{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
 .li{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:6px;padding:5px 6px;font-size:13px}
 .li:hover{background:var(--panel2);border-color:var(--line)}
-.li.on{border-color:var(--amber);background:#2a2415}
+.li.on{border-color:var(--amber);background:#2e1719}
 .li i{flex:none;width:22px;height:26px;border-radius:3px;border:1px solid #0006;position:relative}
 .li i::after{content:"";position:absolute;left:30%;right:30%;top:38%;height:24%;background:#0004;border-radius:2px}
 .li small{color:var(--mute);margin-left:auto;font-size:11px}
@@ -60,7 +67,7 @@ header{grid-area:top;display:flex;align-items:center;gap:10px;padding:8px max(12
 #power .lbl small{display:block;font-family:var(--f-body);font-size:11px;color:var(--mute);letter-spacing:0}
 #pbtn{width:62px;height:34px;border-radius:17px;border:1px solid var(--line);background:#2a1d1b;position:relative}
 #pbtn::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#7e8b97;transition:left .2s,background .2s}
-#pbtn.on{background:#4a2c0d;border-color:var(--amber)}
+#pbtn.on{background:#4a1416;border-color:var(--amber)}
 #pbtn.on::after{left:31px;background:var(--amber);box-shadow:0 0 12px var(--amber)}
 #viewbtns{position:absolute;left:10px;bottom:14px;display:flex;gap:4px;flex-wrap:wrap;max-width:60%}
 #mm{position:absolute;left:10px;top:60px;width:210px;background:#1c2229;border:1px solid #3a4652;border-radius:14px;padding:10px;box-shadow:0 10px 30px #0008}
@@ -140,8 +147,8 @@ textarea{width:100%;min-height:110px;background:var(--panel2);border:1px solid v
   <header>
     <button class="btn sm" id="libtoggle" aria-label="Malzeme kütüphanesi">☰ Malzeme</button>
     <div class="brand">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#f0a23b"/><rect x="9" y="5" width="14" height="22" rx="2" fill="#1b1206"/><rect x="13.5" y="8" width="5" height="8" rx="1.5" fill="#f0a23b"/><path d="M17 18l-4 6h3l-1 4 4-6h-3z" fill="#f0a23b"/></svg>
-      <b>Volt<span>Kur</span> 3D</b>
+      <a href="https://netkon.com.tr/" target="_blank" rel="noopener" title="NETKON"><img src="https://netkon.com.tr/images/218/17341661/images-eAoGAvTIP4bHs3qK_-TxTQ.png" alt="NETKON" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'NETKON',style:'color:#ff4747;font-family:var(--f-display)'}))"></a>
+      <div><b>nGATE <span>3D</span></b><span class="by">Pano Simülatörü</span></div>
     </div>
     <input id="pname" value="Yeni pano" aria-label="Proje adı">
     <div class="hbtns">
@@ -152,6 +159,7 @@ textarea{width:100%;min-height:110px;background:var(--panel2);border:1px solid v
       <button class="btn" id="bBom">Malzeme listesi</button>
       <button class="btn" id="bChk">Kontrol</button>
       <button class="btn hide-m" id="bFault">Arıza koy</button>
+      <button class="btn hide-m" id="bAbout">NETKON</button>
       <button class="btn" id="bHelp">?</button>
     </div>
   </header>
@@ -553,7 +561,7 @@ DUCTS.forEach(y=>duct(0,y,50,4,false)); duct(-SIDE,0,4,62,true); duct(SIDE,0,4,6
 const doorPivot=new THREE.Group(); doorPivot.position.set(-31,0,20.6); scene.add(doorPivot);
 const doorMat=new THREE.MeshStandardMaterial({color:'#d9dbd6',roughness:0.5,transparent:true,opacity:1});
 const doorPanel=box(62,82,1.2,doorMat); doorPanel.position.set(31,0,0); doorPivot.add(doorPanel); doorPanel.userData={door:true};
-{ const h=box(1.6,9,1.6,mat('#2c2f33')); h.position.set(58,0,1.4); doorPivot.add(h); const plate2=box(18,5,0.2,mat('#f3c443')); plate2.position.set(31,-34,0.7); doorPivot.add(plate2); }
+{ const h=box(1.6,9,1.6,mat('#2c2f33')); h.position.set(58,0,1.4); doorPivot.add(h); const plate2=box(18,5,0.2,mat('#ffffff')); plate2.position.set(31,-34,0.7); doorPivot.add(plate2); const np=textPlane('NETKON · nGATE 3D',17,2.6,'#ffffff','#ff4747'); np.position.set(31,-33.4,0.81); doorPivot.add(np); const np2=textPlane('netkon.com.tr',12,1.4,'#00000000','#33aaff'); np2.position.set(31,-35.6,0.81); doorPivot.add(np2); }
 const doorDevs=new THREE.Group(); doorPivot.add(doorDevs);
 // field board
 const board=box(40,78,1,mat('#a7835a',{r:0.85})); board.position.set(53,-4,-1); scene.add(board);
@@ -592,7 +600,7 @@ function faceTexture(c){
   else {
     x.font=`700 ${W<130?22:28}px Arial`; x.fillText(c.tag,W/2,H*0.3);
     const f=d.face?d.face(c):''; if(f){ x.font=`700 ${W<130?20:24}px Arial`; x.fillText(f,W/2,H*0.69); }
-    x.globalAlpha=0.55; x.font='600 12px Arial'; x.fillText('VOLTKUR',W/2,H*0.77); x.globalAlpha=1;
+    x.globalAlpha=0.55; x.font='600 12px Arial'; x.fillText('NETKON',W/2,H*0.77); x.globalAlpha=1;
   }
   if(c.type==='contactor'){ x.strokeStyle='#555'; x.lineWidth=2; x.strokeRect(W*0.3,H*0.42,W*0.4,H*0.16); }
   if(c.type==='feed'){ const cols=['#8d9298','#8d9298','#8d9298','#2f6fd6','#3aa346']; cols.forEach((cc,i)=>{ x.fillStyle=cc; x.fillRect(i*W/5+3,70,W/5-6,H-140); }); }
@@ -651,7 +659,7 @@ function buildField(c){
     const shaft=new THREE.Group(); shaft.position.set(4,-1,5.5); g.add(shaft); c.parts.shaft=shaft;
     const sh=cyl(0.5,3,mat('#c8ccd0',{m:0.8,r:0.3})); sh.rotation.z=Math.PI/2; sh.position.x=1.5; shaft.add(sh);
     const disc=cyl(2.4,0.6,mat('#e3e6e8',{m:0.3}),24); disc.rotation.z=Math.PI/2; disc.position.x=3; shaft.add(disc);
-    const mark=box(0.7,2.2,0.3,mat('#f0a23b')); mark.position.set(3.32,1.1,0); mark.rotation.y=Math.PI/2; shaft.add(mark);
+    const mark=box(0.7,2.2,0.3,mat('#ff4747')); mark.position.set(3.32,1.1,0); mark.rotation.y=Math.PI/2; shaft.add(mark);
     const tb=box(6.6,5.2,2.2,mat('#2f3a44')); tb.position.set(-1,3.6,8.2); g.add(tb); regPick(tb,{c,body:true});
     const tp=box(6.2,4.6,0.2,mat('#ece9e0')); tp.position.set(-1,3.6,9.35); g.add(tp);
     ['W2','U2','V2'].forEach((t,i)=>addScrew(g,c,t,-3+i*2,4.9,9.5));
@@ -769,7 +777,7 @@ function refreshAll(light){
     if(p.lever){ const up=on(c); p.lever.position.y=up?0.9:-0.9; p.lever.material=mat(d.proto==='rcd'?'#2d6fd0':'#2b2e31'); }
     if(p.knob&&c.type==='mpcb') p.knob.rotation.y=on(c)?0:-Math.PI/2;
     if(p.knob&&c.type==='selector') p.knob.rotation.z=c.props.on?-Math.PI/4:Math.PI/4;
-    if(p.ind){ p.ind.position.z=d.d+(c.st.pulled?-0.15:0.12); p.ind.material=mat(c.st.pulled?'#f0a23b':'#30363b'); }
+    if(p.ind){ p.ind.position.z=d.d+(c.st.pulled?-0.15:0.12); p.ind.material=mat(c.st.pulled?'#ff4747':'#30363b'); }
     if(p.reset){ p.reset.position.z=d.d+(c.st.tripped?0.7:0.25); p.reset.material=mat(c.st.tripped?'#ff5a3c':'#2a6fd6'); }
     if(p.led1){ p.led1.material=mat(c.st.en?'#3cff6a':'#335533',c.st.en?{e:'#22aa44'}:{}); p.led2.material=mat(c.st.done?'#ff4a3a':'#553333',c.st.done?{e:'#aa2222'}:{}); }
     if(p.lens){ const v=c.st.lit||0; p.lens.material.emissiveIntensity=v>0.6?1.6:0; p.glow.material.opacity=v>0.6?0.9:0; }
@@ -806,7 +814,7 @@ function pick(e,pref){ setMouse(e); const arr=[...pickables].filter(o=>{ if(!o.v
   const h=hits[0]; if(h.object===doorPanel) return {door:true,point:h.point}; return {...h.object.userData,point:h.point};
 }
 // markers
-const hoverRing=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.09,8,20),new THREE.MeshBasicMaterial({color:'#f0a23b',depthTest:false})); hoverRing.renderOrder=10; hoverRing.visible=false; scene.add(hoverRing);
+const hoverRing=new THREE.Mesh(new THREE.TorusGeometry(0.55,0.09,8,20),new THREE.MeshBasicMaterial({color:'#ff4747',depthTest:false})); hoverRing.renderOrder=10; hoverRing.visible=false; scene.add(hoverRing);
 const startRing=new THREE.Mesh(new THREE.TorusGeometry(0.62,0.12,8,20),new THREE.MeshBasicMaterial({color:'#4cff9a',depthTest:false})); startRing.renderOrder=10; startRing.visible=false; scene.add(startRing);
 function probeMesh(col){ const g=new THREE.Group(); const c=new THREE.Mesh(new THREE.ConeGeometry(0.35,2.2,12),new THREE.MeshStandardMaterial({color:col,depthTest:false})); c.rotation.x=-Math.PI/2; c.position.z=1.1; g.add(c); const h=cyl(0.45,3,new THREE.MeshStandardMaterial({color:col})); h.rotation.x=Math.PI/2; h.position.z=3.6; g.add(h); g.visible=false; g.renderOrder=11; scene.add(g); return g; }
 const probeR=probeMesh('#e33'), probeB=probeMesh('#ddd');
@@ -941,9 +949,9 @@ function load(data,opts={}){
 }
 function undo(){ const s=UNDO.pop(); if(!s) return toast('Geri alınacak adım yok.','info'); const pw=P.power; load(JSON.parse(s)); P.power=pw; simulate(); log('Geri alındı','info'); }
 function changed(){ simulate(); renderInsp(); autosave(); }
-function autosave(){ try{ if(!P.readOnly) localStorage.setItem('voltkur_auto',JSON.stringify(serialize())); }catch(e){} }
-function getStore(){ try{ return JSON.parse(localStorage.getItem('voltkur_projects')||'{}'); }catch(e){ return {}; } }
-function setStore(s){ try{ localStorage.setItem('voltkur_projects',JSON.stringify(s)); return true; }catch(e){ return false; } }
+function autosave(){ try{ if(!P.readOnly) localStorage.setItem('ngate3d_auto',JSON.stringify(serialize())); }catch(e){} }
+function getStore(){ try{ return JSON.parse(localStorage.getItem('ngate3d_projects')||'{}'); }catch(e){ return {}; } }
+function setStore(s){ try{ localStorage.setItem('ngate3d_projects',JSON.stringify(s)); return true; }catch(e){ return false; } }
 
 /* ================= multimeter ================= */
 const MM={mode:'V',r:null,b:null,wire:null};
@@ -1107,14 +1115,26 @@ $('#pname').onchange=e=>{ P.name=e.target.value.trim()||'Pano'; autosave(); };
 $('#bNew').onclick=()=>modal('Yeni proje',`<p>Mevcut proje kapanacak. Kaydetmediysen önce “Kaydet / Aç” ile kaydet.</p><div class="acts"><button class="btn pri" id="newok">Boş pano aç</button></div>`)||($('#newok').onclick=()=>{ snap(); const d={name:'Yeni pano',comps:[],wires:[],nid:1}; load(d); addComp('feed',{kind:'rail',rail:0,slot:0}); changed(); $('#modal').hidden=true; log('Yeni pano açıldı. Besleme klemensi hazır, soldan malzeme ekle.','ok'); });
 $('#bUndo').onclick=undo;
 $('#bLog').onclick=()=>modal('Olay günlüğü',`<div id="logl">${LOG.slice().reverse().map(l=>`<div class="lv-${l.lv}">${l.t} · ${esc(l.msg)}</div>`).join('')||'Henüz olay yok.'}</div>`);
-$('#bHelp').onclick=()=>modal('VoltKur 3D nasıl kullanılır?',`
+$('#bHelp').onclick=()=>modal('nGATE 3D nasıl kullanılır?',`
 <p><b>1. Panoyu kur.</b> Soldaki kütüphaneden malzeme seç. Otomat, kontaktör, termik ve klemensler DIN rayına; buton ve sinyal lambaları kapağa; motor, ampul, priz ve anahtarlar sağdaki saha panosuna yerleşir.</p>
 <p><b>2. Kablola.</b> “Kablo çek” modunda bir vidaya, sonra diğer vidaya tıkla. Kablo kanaldan geçerek kendiliğinden döşenir. Yakın iki vida arasında köprü olur. Renk ve kesiti üstteki çubuktan seç.</p>
 <p><b>3. Enerji ver.</b> Sağ alttaki anahtarla 3~ 400/230 V ver. Seç modunda butonlara basılı tut, otomat kollarına tıkla, termiğin mavi reset düğmesine bas.</p>
 <p><b>Arıza ve ölçüm.</b> Kısa devre, aşırı akım, faz kopması, kaçak akım ve yanlış bobin gerilimi gerçek kurallarla oluşur; alttaki satır nedenini yazar. Multimetreyle V~, Ω ve süreklilik, pens ampermetreyle kablo akımı ölçülür.</p>
 <p><b>Kapak.</b> “Kapak” düğmesi açık, şeffaf ve kapalı arasında geçer. Şeffaf modda kapaktaki butonlara önden basabilir, içini görebilirsin.</p>
 <p><b>Eğitmen.</b> “Arıza koy” gizli bir arıza ekler (kopuk kablo, yanık bobin, açık sargı, patlak ampul). Öğrenci ölçü aletiyle bulur.</p>
-<p style="color:var(--mute)">VoltKur 3D bir eğitim simülatörüdür. Gerçek elektrik tesisatında çalışmak yetkili ve eğitimli kişilerin işidir; her zaman yönetmeliklere ve iş güvenliği kurallarına uy.</p>`);
+<p style="color:var(--mute)">nGATE 3D, NETKON tarafından geliştirilen bir eğitim simülatörüdür. Gerçek elektrik tesisatında çalışmak yetkili ve eğitimli kişilerin işidir; her zaman yönetmeliklere ve iş güvenliği kurallarına uy.</p>`);
+
+$('#bAbout').onclick=()=>modal('NETKON',`<div class="about">
+<p><b>NETKON Endüstriyel Çözümler</b> 2002'de endüstriyel kontrol projeleri yapmak üzere kuruldu. PLC programlama, SCADA mühendisliği ve veri tabanı üzerinde bilgisayar kontrollü çözümler geliştirir; anahtar teslim proje, danışmanlık ve üst sistem entegrasyonu yapar.</p>
+<p style="color:var(--mute)">“Ölçülemeyen bir şey ıslah edilemez.” Otomasyonda doğru kontrolün yanında, yöneticilerin doğru değerlendirme yapmasını sağlayacak verileri üreten sistemler kurar.</p>
+<h4>Ürünler</h4><div class="prods">
+<div><b>nGATE</b>Satış, üretim ve sevkiyat koordinasyonu. RFID ile araç geçişi, kantar tartımı ve ERP entegrasyonu.</div>
+<div><b>PharmaCode</b>İlaç ambalaj unsurlarının farmakod takibi. FDA 21 CFR Part 11 uyumlu.</div>
+<div><b>nLED</b>Seri haberleşme ve ethernet üzerinden endüstriyel bilgi izleme panelleri.</div>
+<div><b>nGATE 3D</b>Elektrik panosu ve kumanda devreleri için 3D eğitim ve test simülatörü.</div></div>
+<h4>Hizmet alanları</h4><p>İlaç, çimento, otomotiv, gıda, beyaz eşya, kiremit ve tuğla, su arıtma ve atık yönetimi, depo otomasyonu.</p>
+<h4>Destek</h4><p>Kurulum öncesi hizmetler, kullanıcı eğitimi, garanti, online destek, yedek parça, arıza tespit ve giderme, bakım anlaşmaları, yükseltmeler.</p>
+<p><a href="https://netkon.com.tr/" target="_blank" rel="noopener" style="color:var(--nk-blue)">netkon.com.tr</a> · İletişim formu web sitesinde.</p></div>`);
 $('#bEx').onclick=()=>modal('Hazır örnekler',`<div class="exgrid">${EXAMPLES.map((x,i)=>`<button class="ex" data-i="${i}"><b>${x.name}</b><span>${x.desc}</span></button>`).join('')}</div>`)||document.querySelectorAll('.ex').forEach(b=>b.onclick=()=>{ snap(); loadExample(+b.dataset.i); $('#modal').hidden=true; });
 $('#bSave').onclick=()=>{ const st=getStore(); const names=Object.keys(st);
   modal('Kaydet / Aç',`<div class="row"><label for="svname">Proje adı</label><input id="svname" value="${esc(P.name)}" style="width:200px"></div><div class="acts"><button class="btn pri" id="svok" ${P.readOnly?'disabled':''}>Bu cihaza kaydet</button><label class="btn" for="fimp">Dosyadan aç (.json)</label><input type="file" id="fimp" accept=".json,application/json" hidden></div>
@@ -1123,16 +1143,16 @@ $('#bSave').onclick=()=>{ const st=getStore(); const names=Object.keys(st);
   $('#svok').onclick=()=>{ const n=$('#svname').value.trim()||'Pano'; P.name=n; $('#pname').value=n; const s=getStore(); s[n]={t:Date.now(),d:serialize()}; if(setStore(s)){ log(`“${n}” kaydedildi`,'ok'); $('#bSave').onclick(); } else log('Kaydedilemedi: tarayıcı depolamaya izin vermiyor','err'); };
   document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ snap(); load(getStore()[b.dataset.o].d); $('#modal').hidden=true; log(`“${b.dataset.o}” açıldı`,'ok'); });
   document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ if(b.dataset.sure){ const s=getStore(); delete s[b.dataset.d]; setStore(s); $('#bSave').onclick(); } else { b.dataset.sure=1; b.textContent='Emin misin?'; } });
-  $('#fimp').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ snap(); load(JSON.parse(r.result)); $('#modal').hidden=true; log('Dosyadan açıldı','ok'); }catch(err){ log('Dosya okunamadı: geçerli bir VoltKur projesi değil','err'); } }; r.readAsText(f); };
+  $('#fimp').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ snap(); load(JSON.parse(r.result)); $('#modal').hidden=true; log('Dosyadan açıldı','ok'); }catch(err){ log('Dosya okunamadı: geçerli bir nGATE 3D projesi değil','err'); } }; r.readAsText(f); };
 };
-function encodeProj(ro){ const s=JSON.stringify(serialize()); return (ro?'VKR1:':'VK1:')+btoa(unescape(encodeURIComponent(s))); }
+function encodeProj(ro){ const s=JSON.stringify(serialize()); return (ro?'NGR1:':'NG1:')+btoa(unescape(encodeURIComponent(s))); }
 $('#bShare').onclick=()=>{ modal('Paylaş',`<p>Projeni bir kodla paylaş. Karşı taraf “Kodla aç” kısmına yapıştırıp açar.</p>
   <div class="acts"><button class="btn pri" id="shro">İnceleme kodu (değiştiremez)</button><button class="btn" id="shrw">Düzenlenebilir kod</button></div>
   <textarea id="shcode" readonly placeholder="Kod burada görünecek"></textarea><div class="acts"><button class="btn" id="shcopy">Kopyala</button></div>
-  <h4>Kodla aç</h4><textarea id="shin" placeholder="VK1:… ya da VKR1:… ile başlayan kodu yapıştır"></textarea><div class="acts"><button class="btn" id="shopen">Aç</button></div>`);
+  <h4>Kodla aç</h4><textarea id="shin" placeholder="NG1:… ya da NGR1:… ile başlayan kodu yapıştır"></textarea><div class="acts"><button class="btn" id="shopen">Aç</button></div>`);
   const put=ro=>{ $('#shcode').value=encodeProj(ro); }; $('#shro').onclick=()=>put(true); $('#shrw').onclick=()=>put(false); put(true);
   $('#shcopy').onclick=()=>{ const t=$('#shcode'); navigator.clipboard?.writeText(t.value).then(()=>log('Kod kopyalandı','ok')).catch(()=>{ t.select(); log('Kodu seçtim, Ctrl+C ile kopyala','info'); }); };
-  $('#shopen').onclick=()=>{ const v=$('#shin').value.trim(); const m=v.match(/^(VKR?1):(.+)$/s); if(!m) return log('Kod tanınmadı','err'); try{ const d=JSON.parse(decodeURIComponent(escape(atob(m[2].replace(/\s/g,''))))); snap(); load(d,{readOnly:m[1]==='VKR1'}); $('#modal').hidden=true; log(m[1]==='VKR1'?'Salt okunur proje açıldı: inceleyip çalıştırabilirsin':'Proje açıldı','ok'); }catch(e){ log('Kod bozuk','err'); } };
+  $('#shopen').onclick=()=>{ const v=$('#shin').value.trim(); const m=v.match(/^((?:NG|VK)R?1):(.+)$/s); if(!m) return log('Kod tanınmadı','err'); try{ const d=JSON.parse(decodeURIComponent(escape(atob(m[2].replace(/\s/g,''))))); snap(); load(d,{readOnly:/R1$/.test(m[1])}); $('#modal').hidden=true; log(/R1$/.test(m[1])?'Salt okunur proje açıldı: inceleyip çalıştırabilirsin':'Proje açıldı','ok'); }catch(e){ log('Kod bozuk','err'); } };
 };
 $('#bBom').onclick=()=>{
   const g=new Map(); for(const c of P.comps){ const d=DEFS[c.type]; const k=d.name+'|'+d.spec(c); if(!g.has(k)) g.set(k,{n:d.name,s:d.spec(c),tags:[]}); g.get(k).tags.push(c.tag); }
@@ -1302,7 +1322,7 @@ function frame(){
 renderLib(); setDoor('open'); doorPivot.rotation.y=doorAng; doorPivot.updateMatrixWorld(true);
 
 P=newProject();
-let restored=false; try{ const a=localStorage.getItem('voltkur_auto'); if(a){ const d=JSON.parse(a); if(d.comps?.length){ load(d); restored=true; log('Son çalıştığın pano açıldı.','info'); } } }catch(e){}
+let restored=false; try{ const a=(localStorage.getItem('ngate3d_auto')||localStorage.getItem('voltkur_auto')); if(a){ const d=JSON.parse(a); if(d.comps?.length){ load(d); restored=true; log('Son çalıştığın pano açıldı.','info'); } } }catch(e){}
 if(!restored) loadExample(0);
 const fitNow=()=>{ resize(); const [p,t]=camFit('iso'); camera.position.copy(p); controls.target.copy(t); }; fitNow(); setTimeout(fitNow,300); frame();
 window.__vk={get P(){return P},simulate,doAct,byTag:t=>P.comps.find(c=>c.tag===t),loadExample,togglePower,runChecks,buildNets,volt};

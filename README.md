@@ -1,4 +1,6 @@
-# VoltKur 3D
+# nGATE 3D Pano Simülatörü · NETKON
+
+[NETKON Endüstriyel Çözümler](https://netkon.com.tr/) için geliştirilen 3D elektrik panosu eğitim ve test simülatörü.
 
 Tarayıcıda çalışan 3D elektrik panosu simülatörü. Malzemeyi DIN rayına, kapağa ya da saha panosuna yerleştir, vidadan vidaya kablo çek, enerji ver ve devrenin çalışmasını izle. Kısa devre, aşırı akım, faz kopması, kaçak akım ve yanlış bobin gerilimi gerçek kurallarla oluşur; multimetre ve pens ampermetre ile ölçüm yapılır.
 
@@ -27,4 +29,4 @@ V seç · W kablo · M multimetre · A pens · D kapak · E enerji · Del sil ·
 
 ## Not
 
-VoltKur 3D bir eğitim simülatörüdür. Gerçek elektrik tesisatında çalışmak yetkili ve eğitimli kişilerin işidir; her zaman yönetmeliklere ve iş güvenliği kurallarına uy.
+nGATE 3D bir eğitim simülatörüdür. Gerçek elektrik tesisatında çalışmak yetkili ve eğitimli kişilerin işidir; her zaman yönetmeliklere ve iş güvenliği kurallarına uy.
