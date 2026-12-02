@@ -1,9 +1,28 @@
 {
   "name": "ngate-3d-pano",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "nGATE 3D: NETKON elektrik panosu simülatörü",
   "scripts": {
-    "start": "npx --yes serve -l 5173 ."
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.2.12",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.160.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.12",
+    "typescript": "^5"
   }
 }
